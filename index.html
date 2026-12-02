@@ -43,6 +43,7 @@ body{background:transparent}
     <button id="btnOP13" onclick="selectSet('OP13')">OP-13</button>
     <button id="btnEB03" onclick="selectSet('EB03')">EB-03</button>
     <button id="btnOP17" onclick="selectSet('OP17')">OP-17</button>
+    <button id="btnPKM30" onclick="selectSet('PKM30')">POKÉMON 30TH</button>
   </div>
   <div class="rank"><div><small>TOP</small><b id="rank">5</b></div></div>
   <div class="cardbox" id="cardbox">
@@ -59,10 +60,11 @@ body{background:transparent}
     <div class="note" id="note"></div>
   </section>
   <div class="progress"><i id="bar"></i></div>
-  <div class="footer">FONDO TRANSPARENTE · OVERLAY VERTICAL PARA OBS · 1 / 2 / 3 / 4 CAMBIA DE SET</div>
+  <div class="footer">FONDO TRANSPARENTE · OVERLAY VERTICAL PARA OBS · 1 / 2 / 3 / 4 / 5 CAMBIA DE SET</div>
   <div class="buttons"><button onclick="prev()">◀</button><button onclick="next()">▶</button></div>
 </div>
 <script src="./op17-images.js"></script>
+<script src="./pokemon30-images.js"></script>
 <script>
 const USD_EUR = 0.88202; // 1 USD = 0.88202 EUR, 30/09/2026
 const duration = 6500;
@@ -110,11 +112,25 @@ const sets = {
       {rank:1,name:'Monkey.D.Luffy',jp:'モンキー・D・ルフィ',number:'EB04-061',rarity:'SEC · PARALLEL',image:window.OP17_IMAGES.top1,raw:8900,psa:null,note:'Oferta “Desde” de tu captura de Cardmarket. PSA 10: sin cotización verificada.'}
     ]
   }
+  },
+  PKM30:{
+    label:'POKÉMON · 30.º ANIVERSARIO', emoji:'⚡',
+    prices:'· CARDMARKET TREND · 01/12/2026', source:'🎴 30TH CELEBRATION + CLASSIC',
+    rawLabel:'🇪🇺 CARDMARKET · SIN GRADUAR', psaLabel:'PSA 10 · SIN DATOS',
+    directEUR:true,
+    cards:[
+      {rank:1,name:'Mew (G)',jp:'ミュウ · G/RGB',number:'G/RGB',rarity:'RGB RARE',image:window.POKEMON30_IMAGES.mewG,raw:2705.66,psa:null,note:'Tendencia Cardmarket · 01/12/2026. RGB Rare. Precio sin gradear; PSA 10 no disponible en la fuente.'},
+      {rank:1,name:'Mew (R)',jp:'ミュウ · R/RGB',number:'R/RGB',rarity:'RGB RARE',image:window.POKEMON30_IMAGES.mewR,raw:2476.65,psa:null,note:'Tendencia Cardmarket · 01/12/2026. RGB Rare. Precio sin gradear; PSA 10 no disponible en la fuente.'},
+      {rank:1,name:'Mew (B)',jp:'ミュウ · B/RGB',number:'B/RGB',rarity:'RGB RARE',image:window.POKEMON30_IMAGES.mewB,raw:2230.17,psa:null,note:'Tendencia Cardmarket · 01/12/2026. RGB Rare. Precio sin gradear; PSA 10 no disponible en la fuente.'},
+      {rank:4,name:'Charizard',jp:'リザードン',number:'001/030 · 4/102',rarity:'RARE HOLO · CLASSIC',image:window.POKEMON30_IMAGES.charizard,raw:150.25,psa:null,note:'Colección Clásica del 30.º aniversario. Tendencia Cardmarket · 01/12/2026. Precio sin gradear; PSA 10 no disponible en la fuente.'},
+      {rank:5,name:'Lugia',jp:'ルギア',number:'029/030 · 149/147',rarity:'RARE SECRET · CLASSIC',image:window.POKEMON30_IMAGES.lugia,raw:147.37,psa:null,note:'Colección Clásica del 30.º aniversario. Tendencia Cardmarket · 01/12/2026. Precio sin gradear; PSA 10 no disponible en la fuente.'}
+    ]
+  }
 };
 let setId='OP01', index=0, timer;
 const $=x=>document.getElementById(x);
 function eur(v,directEUR=false){return v==null?'—':new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(directEUR?v:v*USD_EUR)}
-function setButtons(){['OP01','OP13','EB03','OP17'].forEach(id=>$('btn'+id).classList.toggle('active',id===setId))}
+function setButtons(){['OP01','OP13','EB03','OP17','PKM30'].forEach(id=>$('btn'+id).classList.toggle('active',id===setId))}
 function selectSet(id){clearTimeout(timer);setId=id;index=0;setButtons();render()}
 function render(){
   const s=sets[setId], c=s.cards[index];
@@ -128,7 +144,7 @@ function render(){
 function start(){clearTimeout(timer);$('bar').style.transition='none';$('bar').style.width='0';void $('bar').offsetWidth;$('bar').style.transition=`width ${duration}ms linear`;$('bar').style.width='100%';timer=setTimeout(next,duration)}
 function next(){const b=$('cardbox');b.classList.remove('in');b.classList.add('out');setTimeout(()=>{index=(index+1)%sets[setId].cards.length;render()},420)}
 function prev(){clearTimeout(timer);const b=$('cardbox');b.classList.remove('in');b.classList.add('out');setTimeout(()=>{index=(index-1+sets[setId].cards.length)%sets[setId].cards.length;render()},420)}
-document.addEventListener('keydown',e=>{if(e.key==='1'){selectSet('OP01');return}if(e.key==='2'){selectSet('OP13');return}if(e.key==='3'){selectSet('EB03');return}if(e.key==='4'){selectSet('OP17');return}if(e.code==='ArrowRight'||e.code==='Space'){e.preventDefault();next()}if(e.code==='ArrowLeft'){e.preventDefault();prev()}});
+document.addEventListener('keydown',e=>{if(e.key==='1'){selectSet('OP01');return}if(e.key==='2'){selectSet('OP13');return}if(e.key==='3'){selectSet('EB03');return}if(e.key==='4'){selectSet('OP17');return}if(e.key==='5'){selectSet('PKM30');return}if(e.code==='ArrowRight'||e.code==='Space'){e.preventDefault();next()}if(e.code==='ArrowLeft'){e.preventDefault();prev()}});
 render();
 </script>
 </body>
