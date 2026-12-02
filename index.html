@@ -44,6 +44,7 @@ body{background:transparent}
     <button id="btnEB03" onclick="selectSet('EB03')">EB-03</button>
     <button id="btnOP17" onclick="selectSet('OP17')">OP-17</button>
     <button id="btnPKM30" onclick="selectSet('PKM30')">POKÉMON 30TH</button>
+    <button id="btnOP18" onclick="selectSet('OP18')">OP-18</button>
   </div>
   <div class="rank"><div><small>TOP</small><b id="rank">5</b></div></div>
   <div class="cardbox" id="cardbox">
@@ -60,11 +61,12 @@ body{background:transparent}
     <div class="note" id="note"></div>
   </section>
   <div class="progress"><i id="bar"></i></div>
-  <div class="footer">FONDO TRANSPARENTE · OVERLAY VERTICAL PARA OBS · 1 / 2 / 3 / 4 / 5 CAMBIA DE SET</div>
+  <div class="footer">FONDO TRANSPARENTE · OVERLAY VERTICAL PARA OBS · 1 / 2 / 3 / 4 / 5 / 6 CAMBIA DE SET</div>
   <div class="buttons"><button onclick="prev()">◀</button><button onclick="next()">▶</button></div>
 </div>
 <script src="./op17-images.js"></script>
 <script src="./pokemon30-images.js"></script>
+<script src="./op18-images.js"></script>
 <script>
 const USD_EUR = 0.88202; // 1 USD = 0.88202 EUR, 30/09/2026
 const duration = 6500;
@@ -127,11 +129,25 @@ const sets = {
       {rank:5,name:'Mew ex',jp:'ミュウex',number:'152/128',rarity:'SPECIAL ILLUSTRATION RARE',image:window.POKEMON30_IMAGES.mewEx,raw:67.62,psa:null,note:'30th Celebration. Tendencia Cardmarket · 01/12/2026. Precio sin gradear; PSA 10 no disponible en la fuente.'}
     ]
   }
+  },
+  OP18:{
+    label:'OP-18 · THE DOMINANCE OF GOD', emoji:'☠️',
+    prices:'· CARDMARKET TREND · 02/12/2026', source:'🎴 OP-18 · CARDMARKET EUROPA',
+    rawLabel:'🇪🇺 CARDMARKET · SIN GRADUAR', psaLabel:'PSA 10 · SIN DATOS',
+    directEUR:true,
+    cards:[
+      {rank:1,name:'Saint Gunko',jp:'軍子聖',number:'OP18-065 · V.3',rarity:'MANGA RARE · SR PARALLEL',image:window.OP18_IMAGES.gunkoManga,raw:2500,psa:null,note:'Cardmarket Trend · 02/12/2026. Saint Gunko OP18-065, Holy Knights of God Super-Alt Art. Precio sin gradear.'},
+      {rank:2,name:'Nico Robin',jp:'ニコ・ロビン',number:'OP18-031 · V.2',rarity:'MANGA RARE · SR PARALLEL',image:window.OP18_IMAGES.robinManga,raw:904.83,psa:null,note:'Cardmarket Trend · 02/12/2026. Primera Manga Rare de Nico Robin. Precio sin gradear.'},
+      {rank:3,name:'Saint Shamrock',jp:'シャムロック聖',number:'OP18-119 · V.2',rarity:'SEC · YOSHITAKA AMANO PARALLEL',image:window.OP18_IMAGES.shamrockAmano,raw:694.09,psa:null,note:'Cardmarket Trend · 02/12/2026. Ilustración de Yoshitaka Amano, variante paralela dorada. Precio sin gradear.'},
+      {rank:4,name:'Saint Gunko',jp:'軍子聖',number:'OP18-060 · V.2',rarity:'LEADER · SUPER PARALLEL',image:window.OP18_IMAGES.gunkoLeader,raw:658.21,psa:null,note:'Cardmarket Trend · 02/12/2026. Saint Gunko Leader Super Parallel. Precio sin gradear.'},
+      {rank:5,name:'Loki',jp:'ロキ',number:'OP17-119 · V.3',rarity:'SEC · YOSHITAKA AMANO GOLD PARALLEL',image:window.OP18_IMAGES.lokiAmano,raw:291.07,psa:null,note:'Cardmarket Trend · 02/12/2026. Loki OP17-119, carta de OP-17 incluida también en sobres de OP-18. Variante dorada de Yoshitaka Amano.'}
+    ]
+  }
 };
 let setId='OP01', index=0, timer;
 const $=x=>document.getElementById(x);
 function eur(v,directEUR=false){return v==null?'—':new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(directEUR?v:v*USD_EUR)}
-function setButtons(){['OP01','OP13','EB03','OP17','PKM30'].forEach(id=>$('btn'+id).classList.toggle('active',id===setId))}
+function setButtons(){['OP01','OP13','EB03','OP17','PKM30','OP18'].forEach(id=>$('btn'+id).classList.toggle('active',id===setId))}
 function selectSet(id){clearTimeout(timer);setId=id;index=0;setButtons();render()}
 function render(){
   const s=sets[setId], c=s.cards[index];
@@ -145,7 +161,7 @@ function render(){
 function start(){clearTimeout(timer);$('bar').style.transition='none';$('bar').style.width='0';void $('bar').offsetWidth;$('bar').style.transition=`width ${duration}ms linear`;$('bar').style.width='100%';timer=setTimeout(next,duration)}
 function next(){const b=$('cardbox');b.classList.remove('in');b.classList.add('out');setTimeout(()=>{index=(index+1)%sets[setId].cards.length;render()},420)}
 function prev(){clearTimeout(timer);const b=$('cardbox');b.classList.remove('in');b.classList.add('out');setTimeout(()=>{index=(index-1+sets[setId].cards.length)%sets[setId].cards.length;render()},420)}
-document.addEventListener('keydown',e=>{if(e.key==='1'){selectSet('OP01');return}if(e.key==='2'){selectSet('OP13');return}if(e.key==='3'){selectSet('EB03');return}if(e.key==='4'){selectSet('OP17');return}if(e.key==='5'){selectSet('PKM30');return}if(e.code==='ArrowRight'||e.code==='Space'){e.preventDefault();next()}if(e.code==='ArrowLeft'){e.preventDefault();prev()}});
+document.addEventListener('keydown',e=>{if(e.key==='1'){selectSet('OP01');return}if(e.key==='2'){selectSet('OP13');return}if(e.key==='3'){selectSet('EB03');return}if(e.key==='4'){selectSet('OP17');return}if(e.key==='5'){selectSet('PKM30');return}if(e.key==='6'){selectSet('OP18');return}if(e.code==='ArrowRight'||e.code==='Space'){e.preventDefault();next()}if(e.code==='ArrowLeft'){e.preventDefault();prev()}});
 render();
 </script>
 </body>
