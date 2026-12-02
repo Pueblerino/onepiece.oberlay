@@ -5,5 +5,7 @@ window.POKEMON30_IMAGES = {
   mewR: "https://assets.tcgdex.net/en/me/30th/R/high.webp",
   mewB: "https://assets.tcgdex.net/en/me/30th/B/high.webp",
   charizard: "https://assets.tcgdex.net/en/me/30th-c/001/high.webp",
-  lugia: "https://assets.tcgdex.net/en/me/30th-c/029/high.webp"
+  lugia: "https://assets.tcgdex.net/en/me/30th-c/029/high.webp",
+  magikarp: "https://assets.tcgdex.net/en/me/30th-c/030/high.webp",
+  mewEx: "https://assets.tcgdex.net/en/me/30th/152/high.webp"
 };
